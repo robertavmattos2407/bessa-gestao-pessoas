@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação DISC - Bessa Contabilidade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7F8;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #111827;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #6B7280;
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #111827;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3BB3C3;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #111827;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #3BB3C3;
+            box-shadow: 0 0 0 3px rgba(59, 179, 195, 0.1);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            border-left: 4px solid #3BB3C3;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #3BB3C3;
+            background: #F0FAFB;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: 400;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .kpi-input {
+            position: relative;
+        }
+
+        .kpi-input input {
+            padding-right: 40px;
+        }
+
+        .percentage {
+            position: absolute;
+            right: 16px;
+            top: 42px;
+            color: #6B7280;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            min-height: 100px;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3BB3C3;
+            box-shadow: 0 0 0 3px rgba(59, 179, 195, 0.1);
+        }
+
+        .btn {
+            background: #3BB3C3;
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            background: #2A9AA8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 179, 195, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #E5E7EB;
+            border-top: 4px solid #3BB3C3;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success {
+            display: none;
+            background: #D1FAE5;
+            color: #065F46;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid #10B981;
+        }
+
+        .success.active {
+            display: block;
+        }
+
+        .error {
+            display: none;
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid #EF4444;
+        }
+
+        .error.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Avaliação de Perfil Comportamental</h1>
+            <p class="subtitle">Sistema de Gestão de Pessoas - Bessa Contabilidade Digital</p>
+        </div>
+
+        <form id="assessmentForm">
+            <!-- Dados Pessoais -->
+            <div class="card">
+                <h2>📋 Dados do Colaborador</h2>
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cargo">Cargo *</label>
+                    <select id="cargo" name="cargo" required>
+                        <option value="">Selecione...</option>
+                        <option value="Contábil">Contábil</option>
+                        <option value="Fiscal">Fiscal</option>
+                        <option value="DP">DP (Departamento Pessoal)</option>
+                        <option value="Atendimento">Atendimento</option>
+                        <option value="Jurídico">Jurídico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nivel">Nível *</label>
+                    <select id="nivel" name="nivel" required>
+                        <option value="">Selecione...</option>
+                        <option value="Júnior">Júnior</option>
+                        <option value="Pleno">Pleno</option>
+                        <option value="Sênior">Sênior</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- DISC - 16 Perguntas -->
+            <div class="card">
+                <h2>🧠 Avaliação DISC - Perfil Comportamental</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. Em situações de trabalho sob pressão, você tende a:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q1a" name="q1" value="D" required>
+                            <label for="q1a">Tomar decisões rápidas e assumir o controle</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1b" name="q1" value="I">
+                            <label for="q1b">Motivar e envolver a equipe com entusiasmo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1c" name="q1" value="S">
+                            <label for="q1c">Manter a calma e buscar estabilidade</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1d" name="q1" value="C">
+                            <label for="q1d">Analisar cuidadosamente antes de agir</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. Ao iniciar um novo projeto, sua prioridade é:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q2a" name="q2" value="D" required>
+                            <label for="q2a">Definir metas e alcançar resultados rapidamente</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2b" name="q2" value="I">
+                            <label for="q2b">Criar conexões e trabalhar em equipe</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2c" name="q2" value="S">
+                            <label for="q2c">Garantir que todos se sintam confortáveis</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2d" name="q2" value="C">
+                            <label for="q2d">Planejar cada detalhe e seguir procedimentos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. Em reuniões de equipe, você geralmente:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q3a" name="q3" value="D" required>
+                            <label for="q3a">Lidera a discussão e toma iniciativa</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3b" name="q3" value="I">
+                            <label for="q3b">Compartilha ideias e energiza o grupo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3c" name="q3" value="S">
+                            <label for="q3c">Ouve atentamente e apoia os outros</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3d" name="q3" value="C">
+                            <label for="q3d">Foca em dados e informações precisas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. Quando enfrenta um problema complexo:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q4a" name="q4" value="D" required>
+                            <label for="q4a">Age imediatamente para resolver</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4b" name="q4" value="I">
+                            <label for="q4b">Busca opiniões e brainstorming</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4c" name="q4" value="S">
+                            <label for="q4c">Avalia o impacto nas pessoas envolvidas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4d" name="q4" value="C">
+                            <label for="q4d">Pesquisa e analisa todas as opções</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. Seu estilo de comunicação é mais:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q5a" name="q5" value="D" required>
+                            <label for="q5a">Direto e objetivo, focado em resultados</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5b" name="q5" value="I">
+                            <label for="q5b">Expressivo e animado, criando rapport</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5c" name="q5" value="S">
+                            <label for="q5c">Calmo e paciente, evitando conflitos</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5d" name="q5" value="C">
+                            <label for="q5d">Preciso e detalhado, baseado em fatos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. Ao receber críticas ou feedback:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q6a" name="q6" value="D" required>
+                            <label for="q6a">Foca em como melhorar rapidamente</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6b" name="q6" value="I">
+                            <label for="q6b">Busca entender a perspectiva do outro</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6c" name="q6" value="S">
+                            <label for="q6c">Processa internamente com calma</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6d" name="q6" value="C">
+                            <label for="q6d">Analisa objetivamente a validade</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. Em relação a prazos e metas:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q7a" name="q7" value="D" required>
+                            <label for="q7a">Trabalho intensamente para vencer</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7b" name="q7" value="I">
+                            <label for="q7b">Mantenho o time motivado e unido</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7c" name="q7" value="S">
+                            <label for="q7c">Mantenho ritmo constante e sustentável</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7d" name="q7" value="C">
+                            <label for="q7d">Planejo cada etapa metodicamente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. Ao trabalhar em equipe, você prefere:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q8a" name="q8" value="D" required>
+                            <label for="q8a">Liderar e direcionar as ações</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8b" name="q8" value="I">
+                            <label for="q8b">Colaborar e criar ambiente positivo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8c" name="q8" value="S">
+                            <label for="q8c">Apoiar e harmonizar o grupo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8d" name="q8" value="C">
+                            <label for="q8d">Garantir qualidade e precisão</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. Diante de mudanças organizacionais:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q9a" name="q9" value="D" required>
+                            <label for="q9a">Vejo como oportunidade de crescimento</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9b" name="q9" value="I">
+                            <label for="q9b">Adapto-me facilmente e animo outros</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9c" name="q9" value="S">
+                            <label for="q9c">Prefiro transições graduais e seguras</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9d" name="q9" value="C">
+                            <label for="q9d">Questiono e avalio impactos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. Sua abordagem para resolver conflitos:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q10a" name="q10" value="D" required>
+                            <label for="q10a">Confronto direto e resolução rápida</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10b" name="q10" value="I">
+                            <label for="q10b">Mediação e busca de consenso</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10c" name="q10" value="S">
+                            <label for="q10c">Evito confrontos, busco harmonia</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10d" name="q10" value="C">
+                            <label for="q10d">Análise lógica dos fatos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. No ambiente de trabalho, você valoriza:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q11a" name="q11" value="D" required>
+                            <label for="q11a">Autonomia e autoridade</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11b" name="q11" value="I">
+                            <label for="q11b">Reconhecimento e interação social</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11c" name="q11" value="S">
+                            <label for="q11c">Segurança e previsibilidade</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11d" name="q11" value="C">
+                            <label for="q11d">Precisão e padrões de qualidade</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. Ao tomar decisões importantes:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q12a" name="q12" value="D" required>
+                            <label for="q12a">Confio na intuição e ajo rapidamente</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12b" name="q12" value="I">
+                            <label for="q12b">Consulto pessoas e considero opiniões</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12c" name="q12" value="S">
+                            <label for="q12c">Avalio riscos e impactos com cautela</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12d" name="q12" value="C">
+                            <label for="q12d">Baseio em dados e análises detalhadas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. Seu ritmo de trabalho é:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q13a" name="q13" value="D" required>
+                            <label for="q13a">Rápido e focado em entregas</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13b" name="q13" value="I">
+                            <label for="q13b">Variado e com muita interação</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13c" name="q13" value="S">
+                            <label for="q13c">Constante e metódico</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13d" name="q13" value="C">
+                            <label for="q13d">Cuidadoso e orientado à qualidade</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. Em relação a regras e procedimentos:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q14a" name="q14" value="D" required>
+                            <label for="q14a">Sigo se fizerem sentido, senão adapto</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14b" name="q14" value="I">
+                            <label for="q14b">Prefiro flexibilidade e criatividade</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14c" name="q14" value="S">
+                            <label for="q14c">Sigo consistentemente, valorizo tradições</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14d" name="q14" value="C">
+                            <label for="q14d">Respeito rigorosamente normas e padrões</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. Como você lida com detalhes:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q15a" name="q15" value="D" required>
+                            <label for="q15a">Foco no panorama geral, delego detalhes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15b" name="q15" value="I">
+                            <label for="q15b">Não são minha prioridade principal</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15c" name="q15" value="S">
+                            <label for="q15c">Atento aos necessários para estabilidade</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15d" name="q15" value="C">
+                            <label for="q15d">Extremamente cuidadoso com cada detalhe</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">16. Sua motivação principal no trabalho é:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q16a" name="q16" value="D" required>
+                            <label for="q16a">Alcançar objetivos e superar desafios</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q16b" name="q16" value="I">
+                            <label for="q16b">Fazer diferença e ser reconhecido</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q16c" name="q16" value="S">
+                            <label for="q16c">Contribuir para o bem do time</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q16d" name="q16" value="C">
+                            <label for="q16d">Fazer trabalho de excelência e precisão</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="card">
+                <h2>📊 Indicadores de Performance (KPIs)</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-input">
+                        <label for="erros">Taxa de Erros *</label>
+                        <input type="number" id="erros" name="erros" min="0" max="100" step="0.1" required>
+                        <span class="percentage">%</span>
+                    </div>
+                    <div class="kpi-input">
+                        <label for="prazo">Cumprimento de Prazos *</label>
+                        <input type="number" id="prazo" name="prazo" min="0" max="100" step="0.1" required>
+                        <span class="percentage">%</span>
+                    </div>
+                    <div class="kpi-input">
+                        <label for="retrabalho">Taxa de Retrabalho *</label>
+                        <input type="number" id="retrabalho" name="retrabalho" min="0" max="100" step="0.1" required>
+                        <span class="percentage">%</span>
+                    </div>
+                    <div class="kpi-input">
+                        <label for="produtividade">Produtividade *</label>
+                        <input type="number" id="produtividade" name="produtividade" min="0" max="100" step="0.1" required>
+                        <span class="percentage">%</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">Enviar Avaliação</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processando avaliação e calculando perfil DISC...</p>
+        </div>
+
+        <div class="success" id="success">
+            <h3>✅ Avaliação enviada com sucesso!</h3>
+            <p>Os dados foram salvos e o perfil foi calculado.</p>
+        </div>
+
+        <div class="error" id="error">
+            <h3>❌ Erro ao enviar</h3>
+            <p id="errorMessage">Ocorreu um erro. Tente novamente.</p>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxo1VTjL15w0abpq9eycZcE6HdWVcATv1N9IvPvqHcCNLsoVM9b1YuzRa8TNVZzGb_QRA/exec';
+
+        document.getElementById('assessmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            // Calcular DISC
+            const discScores = { D: 0, I: 0, S: 0, C: 0 };
+            for (let i = 1; i <= 16; i++) {
+                const answer = data[`q${i}`];
+                if (answer) {
+                    discScores[answer] += 2;
+                }
+            }
+
+            // Perfil dominante
+            const maxScore = Math.max(...Object.values(discScores));
+            const perfilDominante = Object.keys(discScores).find(key => discScores[key] === maxScore);
+
+            // Calcular adequação ao cargo
+            let adequacaoCargo = 50; // Base
+            const cargo = data.cargo;
+
+            if (cargo === 'Fiscal' || cargo === 'Contábil') {
+                adequacaoCargo = discScores.C * 1.5 + discScores.S * 0.5;
+            } else if (cargo === 'DP') {
+                adequacaoCargo = discScores.C * 1.2 + discScores.S * 1.2;
+            } else if (cargo === 'Atendimento') {
+                adequacaoCargo = discScores.I * 1.8 + discScores.S * 0.5;
+            } else if (cargo === 'Jurídico') {
+                adequacaoCargo = discScores.C * 1.3 + discScores.D * 1.0;
+            }
+
+            adequacaoCargo = Math.min(100, adequacaoCargo);
+
+            // Calcular KPI Score
+            const erros = parseFloat(data.erros) || 0;
+            const prazo = parseFloat(data.prazo) || 0;
+            const retrabalho = parseFloat(data.retrabalho) || 0;
+            const produtividade = parseFloat(data.produtividade) || 0;
+
+            const kpiScore = (
+                (100 - erros) * 0.3 +
+                prazo * 0.3 +
+                (100 - retrabalho) * 0.2 +
+                produtividade * 0.2
+            );
+
+            // Score final (40% DISC + 60% KPI)
+            const scoreFinal = (adequacaoCargo * 0.4) + (kpiScore * 0.6);
+
+            // Gerar PDI
+            let pdi = '';
+            if (scoreFinal < 50) {
+                pdi = 'Foco em disciplina e organização. Desenvolver processos estruturados, criar checklists, estabelecer rotinas de revisão e buscar treinamento em metodologias de trabalho.';
+            } else if (scoreFinal < 75) {
+                pdi = 'Foco em consistência e produtividade. Otimizar processos existentes, reduzir retrabalho, melhorar gestão de tempo e buscar especialização técnica na área.';
+            } else {
+                pdi = 'Foco em liderança e melhoria contínua. Desenvolver habilidades de mentoria, liderar projetos estratégicos, disseminar melhores práticas e buscar inovação.';
+            }
+
+            // Identificar riscos
+            let risco = 'Baixo';
+            if (cargo === 'Fiscal' && discScores.C < 16) {
+                risco = 'Alto - Perfil C baixo para área Fiscal';
+            } else if (cargo === 'Contábil' && discScores.C < 16) {
+                risco = 'Alto - Perfil C baixo para área Contábil';
+            } else if (erros > 10) {
+                risco = 'Alto - Taxa de erros elevada';
+            } else if (scoreFinal < 50) {
+                risco = 'Médio';
+            }
+
+            // Preparar dados para envio
+            const payload = {
+                action: 'add',
+                nome: data.nome,
+                cargo: data.cargo,
+                nivel: data.nivel,
+                D: discScores.D,
+                I: discScores.I,
+                S: discScores.S,
+                C: discScores.C,
+                perfilDominante: perfilDominante,
+                erros: erros,
+                prazo: prazo,
+                retrabalho: retrabalho,
+                produtividade: produtividade,
+                scoreFinal: Math.round(scoreFinal * 10) / 10,
+                adequacaoCargo: Math.round(adequacaoCargo * 10) / 10,
+                kpiScore: Math.round(kpiScore * 10) / 10,
+                risco: risco,
+                pdi: pdi,
+                dataAvaliacao: new Date().toLocaleDateString('pt-BR')
+            };
+
+            // Mostrar loading
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('success').classList.remove('active');
+            document.getElementById('error').classList.remove('active');
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // No-cors mode doesn't return readable response, assume success
+                setTimeout(() => {
+                    document.getElementById('loading').classList.remove('active');
+                    document.getElementById('success').classList.add('active');
+                    document.getElementById('submitBtn').disabled = false;
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        e.target.reset();
+                        document.getElementById('success').classList.remove('active');
+                    }, 3000);
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('error').classList.add('active');
+                document.getElementById('errorMessage').textContent = 'Erro ao enviar dados. Verifique sua conexão e tente novamente.';
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
